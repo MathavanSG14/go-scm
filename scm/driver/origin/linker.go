@@ -16,7 +16,7 @@ type linker struct {
 }
 
 // Resource returns a link to the resource.
-func (l *linker) Resource(ctx context.Context, repo string, ref scm.Reference) (string, error) {
+func (l *linker) Resource(_ context.Context, repo string, ref scm.Reference) (string, error) {
 	switch {
 	case scm.IsTag(ref.Path):
 		t := scm.TrimRef(ref.Path)
@@ -33,7 +33,7 @@ func (l *linker) Resource(ctx context.Context, repo string, ref scm.Reference) (
 }
 
 // Diff returns a link to the diff.
-func (l *linker) Diff(ctx context.Context, repo string, source, target scm.Reference) (string, error) {
+func (l *linker) Diff(_ context.Context, repo string, source, target scm.Reference) (string, error) {
 	if scm.IsPullRequest(target.Path) {
 		d := scm.ExtractPullRequest(target.Path)
 		return fmt.Sprintf("%s%s/pull/%d/files", l.base, repo, d), nil
